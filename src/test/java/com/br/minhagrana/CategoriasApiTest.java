@@ -213,17 +213,23 @@ class CategoriasApiTest extends ApiTestSupport {
             String token = qa.access();
             String editavel = criarCategoria(pages, token, "Editável", "DESPESA").path("id").asText();
             int sequencia = 0;
+            String atual = "category";
             for (String icone : new String[] {"shopping_cart", "a".repeat(40), null}) {
                 var corpo = corpoCategoria("Ícone " + sequencia++, "DESPESA");
                 if (icone != null) {
                     corpo.put("icone", icone);
                 }
                 var criada = expect(201, pages.categorias.criar(token, json(corpo))).json();
-                assertIcone(icone, criada);
+                // MG-135 / D3: icone omitido no POST grava "category".
+                assertIcone(icone == null ? "category" : icone, criada);
 
+                // D3: no PUT, icone ausente mantém o valor atual.
                 corpo.put("nome", "Editável");
-                assertIcone(icone, expect(200, pages.categorias.editar(token, editavel, json(corpo))).json());
-                assertIcone(icone, porId(listar(token), editavel));
+                if (icone != null) {
+                    atual = icone;
+                }
+                assertIcone(atual, expect(200, pages.categorias.editar(token, editavel, json(corpo))).json());
+                assertIcone(atual, porId(listar(token), editavel));
             }
         }
     }
