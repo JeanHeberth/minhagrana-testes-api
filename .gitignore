@@ -49,6 +49,7 @@ bin/
 /.claude/skills/
 /.codex/agents/
 /.agents/skills/
+/.agents/scripts/
 # Preferências locais do Claude Code
 .claude/settings.local.json
 # Credenciais locais (os modelos sem segredos continuam versionados)
@@ -57,6 +58,6 @@ bin/
 !.env-exemplo
 !.env.example
 !.env.sample
-# Prints e relatórios de evidências de teste
-/evidencias/
+# Rascunho de prints de teste (a evidência fica nos cards e no Zephyr)
+/evidencias*/
 # <<< kit AgentesParaDesenvolvimento
